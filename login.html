@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Login</title>
+
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body class="center-page">
+
+<div class="login-box">
+
+  <h2 id="loginTitle">Login</h2>
+  <p id="loginSubtitle">Enter your credentials</p>
+
+  <input id="username" placeholder="Username">
+  <input id="password" type="password" placeholder="Password">
+
+  <button id="loginBtn">Login</button>
+
+  <p class="note">Student: alice/1234 &nbsp; | &nbsp; Manager: admin/1234</p>
+
+</div>
+
+<script>
+const params = new URLSearchParams(location.search);
+const role = params.get("role") === "manager" ? "manager" : "student";
+
+document.getElementById("loginTitle").innerText =
+  role === "manager" ? "Manager Login" : "Student Login";
+
+document.getElementById("loginSubtitle").innerText =
+  role === "manager" ? "Enter admin credentials" : "Enter student credentials";
+
+const ACCOUNTS = {
+  student: [{ username: "alice", password: "1234" }],
+  manager: [{ username: "admin", password: "1234" }]
+};
+
+document.getElementById("loginBtn").onclick = () => {
+  const u = username.value.trim();
+  const p = password.value.trim();
+  if (!u || !p) return alert("Enter username and password!");
+
+  const valid = ACCOUNTS[role].some(a => a.username === u && a.password === p);
+
+  if (!valid) return alert("Invalid credentials!");
+
+  if (role === "student") {
+    localStorage.setItem("loggedUser", u);
+    location.href = "student.html";
+  } else {
+    localStorage.setItem("loggedManager", u);
+    location.href = "manager.html";
+  }
+};
+</script>
+
+</body>
+</html>

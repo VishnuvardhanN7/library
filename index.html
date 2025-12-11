@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Library Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(180deg, #05070f, #0d1320);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Container */
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: center;
+  padding: 40px;
+}
+
+/* Glass Card */
+.card {
+  width: 320px;
+  padding: 35px 25px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.12);
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 35px rgba(0,0,0,0.55);
+}
+
+.card-icon {
+  font-size: 70px;
+  margin-bottom: 20px;
+  background: linear-gradient(120deg, #32e0c4, #7f5af0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.card h2 {
+  margin: 10px 0 8px;
+  color: white;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.card p {
+  color: #ccc;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .card { width: 90%; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  
+  <div class="card" onclick="location.href='login.html?role=student'">
+      <div class="card-icon">🎓</div>
+      <h2>Student</h2>
+      <p>View and borrow books from the library.</p>
+  </div>
+
+  <div class="card" onclick="location.href='login.html?role=manager'">
+      <div class="card-icon">👨‍💼</div>
+      <h2>Library Manager</h2>
+      <p>Manage books, view borrows and returns.</p>
+  </div>
+
+</div>
+
+</body>
+</html>

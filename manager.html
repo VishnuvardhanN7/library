@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Manager Dashboard</title>
+
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="manager.css" />
+</head>
+
+<body>
+
+<nav class="nav">
+  <div class="brand-title">📚 Library Manager Dashboard</div>
+
+  <div class="top-right">
+    <div class="profile-box">👨‍💼 <span id="managerUser"></span></div>
+    <button class="logout-btn-nav" onclick="logout()">Log out</button>
+  </div>
+</nav>
+
+<div class="container-wide">
+
+  <div class="tab-top">
+    <div class="tab-buttons">
+      <button class="tab-btn active" data-target="available">Available Books</button>
+      <button class="tab-btn" data-target="borrowed">Borrowed Books</button>
+      <button class="tab-btn" data-target="returned">Returned History</button>
+      <button class="tab-btn" data-target="reservations">Reservations</button>
+      <button class="tab-btn" data-target="returns">Return Requests</button>
+    </div>
+
+    <button class="add-book-main-btn" onclick="openAddBookModal()">+ Add Book</button>
+  </div>
+
+  <div class="analytics-row">
+    <div class="analytic">
+      <div class="analytic-title">Total Books</div>
+      <div id="statTotalBooks" class="analytic-value">0</div>
+    </div>
+    <div class="analytic">
+      <div class="analytic-title">Available</div>
+      <div id="statAvailable" class="analytic-value">0</div>
+    </div>
+    <div class="analytic">
+      <div class="analytic-title">Active Borrowers</div>
+      <div id="statBorrowers" class="analytic-value">0</div>
+    </div>
+    <div class="analytic">
+      <div class="analytic-title">Pending Reservations</div>
+      <div id="statReservations" class="analytic-value">0</div>
+    </div>
+    <div class="analytic">
+      <div class="analytic-title">Overdue</div>
+      <div id="statOverdue" class="analytic-value">0</div>
+    </div>
+  </div>
+
+  <!-- AVAILABLE SECTION -->
+  <section id="available" class="tab-section">
+
+    <div class="search-bar">
+      <i class="fa-solid fa-search"></i>
+      <input id="searchAvailable" type="text" placeholder="Search..." onkeyup="displayBooks()">
+    </div>
+
+    <div class="glass-card">
+      <label>Filters:</label>
+      <select id="filterSubject" onchange="displayBooks()">
+        <option value="">All Subjects</option>
+        <option>CSE</option><option>ECE</option><option>EEE</option>
+        <option>CIVIL</option><option>MECH</option><option>AIML</option>
+      </select>
+
+      <select id="filterYear" onchange="displayBooks()">
+        <option value="">All Years</option>
+        <option>1st Year</option><option>2nd Year</option>
+        <option>3rd Year</option><option>4th Year</option>
+      </select>
+
+      <select id="filterCategory" onchange="displayBooks()">
+        <option value="">All Categories</option>
+        <option>Textbook</option><option>Reference</option>
+        <option>Novel</option><option>Journal</option><option>Others</option>
+      </select>
+
+      <button class="add-btn" onclick="resetLibrary()">Reset Seed</button>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="ui-table" id="booksTable">
+        <thead>
+          <tr>
+            <th>ID</th><th>Name</th><th>Author</th><th>Subject</th>
+            <th>Year</th><th>Category</th><th>Genre</th>
+            <th>Shelf</th><th>Qty</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="pagination-container">
+      <div id="pagination"></div>
+    </div>
+
+  </section>
+
+  <!-- BORROWED -->
+  <section id="borrowed" class="tab-section hidden">
+    <div class="table-wrapper">
+      <table class="ui-table" id="borrowedTable">
+        <thead>
+          <tr>
+            <th>Borrow ID</th><th>Book ID</th><th>Book</th>
+            <th>Student</th><th>Borrowed</th><th>Due</th><th>Status</th><th>Action</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="pagination-container">
+      <div id="paginationBorrowed"></div>
+    </div>
+
+  </section>
+
+  <!-- RETURNED -->
+  <section id="returned" class="tab-section hidden">
+    <div class="table-wrapper">
+      <table class="ui-table" id="returnedTable">
+        <thead>
+          <tr>
+            <th>ID</th><th>Book</th><th>Student</th>
+            <th>Borrowed</th><th>Returned</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="pagination-container">
+      <div id="paginationReturned"></div>
+    </div>
+
+  </section>
+
+  <!-- RESERVATIONS -->
+  <section id="reservations" class="tab-section hidden">
+    <div class="table-wrapper">
+      <table class="ui-table" id="reservationsTable">
+        <thead>
+          <tr>
+            <th>Res ID</th><th>Book ID</th><th>Book</th><th>Student</th>
+            <th>Requested</th><th>Expires</th><th>Status</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="pagination-container">
+      <div id="paginationReservations"></div>
+    </div>
+
+  </section>
+
+  <!-- RETURN REQUESTS -->
+  <section id="returns" class="tab-section hidden">
+    <div class="table-wrapper">
+      <table class="ui-table" id="returnRequestsTable">
+        <thead>
+          <tr>
+            <th>Req ID</th><th>Borrow ID</th><th>Book</th><th>Student</th>
+            <th>Requested</th><th>Status</th><th>Action</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="pagination-container">
+      <div id="paginationReturns"></div>
+    </div>
+
+  </section>
+
+</div>
+
+<!-- ADD BOOK MODAL -->
+<div id="addBookModal" class="modal-bg">
+  <div class="modal-box">
+    <h2 id="modalTitle">Add Book</h2>
+
+    <input id="mBookName" placeholder="Book Name">
+    <input id="mBookAuthor" placeholder="Author">
+    <select id="mBookSubject">
+      <option value="">Subject</option>
+      <option>CSE</option><option>ECE</option><option>EEE</option>
+      <option>CIVIL</option><option>MECH</option><option>AIML</option>
+    </select>
+
+    <select id="mBookYear">
+      <option value="">Year</option>
+      <option>1st Year</option><option>2nd Year</option>
+      <option>3rd Year</option><option>4th Year</option>
+    </select>
+
+    <select id="mBookCategory">
+      <option value="">Category</option>
+      <option>Textbook</option><option>Reference</option>
+      <option>Novel</option><option>Journal</option><option>Others</option>
+    </select>
+
+    <input id="mBookGenre" placeholder="Genre">
+    <input id="mBookShelf" placeholder="Shelf">
+    <input id="mBookQty" type="number" placeholder="Qty">
+
+    <div class="modal-actions">
+      <button class="modal-cancel" onclick="closeAddBookModal()">Cancel</button>
+      <button id="modalSubmitBtn" class="modal-add" onclick="submitAddBook()">Add Book</button>
+    </div>
+
+  </div>
+</div>
+
+<script src="manager.js"></script>
+
+<script>
+document.getElementById("managerUser").innerText =
+    localStorage.getItem("loggedManager") || "admin";
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+
+    document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active"));
+    btn.classList.add("active");
+
+    document.querySelectorAll(".tab-section").forEach(sec => sec.classList.add("hidden"));
+    document.getElementById(btn.dataset.target).classList.remove("hidden");
+
+    if (btn.dataset.target === "available") displayBooks();
+    if (btn.dataset.target === "borrowed") displayBorrowedBooks();
+    if (btn.dataset.target === "returned") displayReturnedBooks();
+    if (btn.dataset.target === "reservations") displayReservations();
+    if (btn.dataset.target === "returns") displayReturnRequests();
+  });
+});
+</script>
+
+</body>
+</html>

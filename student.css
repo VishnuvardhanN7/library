@@ -1,0 +1,393 @@
+/* ===========================
+   STUDENT DASHBOARD - FINAL
+   DARK THEME + FIXED DROPDOWNS
+   =========================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(180deg, #05070f, #0d1320);
+  min-height: 100vh;
+  padding-top: 90px;
+  color: #fff;
+}
+
+/* NAVBAR */
+.nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 18px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,255,255,0.04);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(20px);
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 600;
+  background: linear-gradient(90deg, #32e0c4, #7f5af0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-right {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.profile-box {
+  background: rgba(255,255,255,0.12);
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.logout-btn-nav {
+  background: linear-gradient(120deg,#ff7eb3,#ff758c);
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 1300px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+/* SEARCH BAR */
+.search-bar {
+  display: flex;
+  gap: 10px;
+  padding: 14px 20px;
+  margin-bottom: 25px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 40px;
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(18px);
+}
+
+.search-bar input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+}
+
+/* ======================
+   FIXED SELECT DROPDOWNS
+   ====================== */
+
+.filter-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.filter-row select {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: white;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  position: relative;
+}
+
+/* FIX DROPDOWN BACKGROUND */
+.filter-row select option {
+  background: #0a0f1a;
+  color: #fff;
+}
+
+/* CUSTOM DROP ARROW */
+.filter-row select {
+  background-image: url("data:image/svg+xml;utf8,<svg fill='white' height='14' width='14' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'><polygon points='0,0 20,0 10,12'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 14px;
+  padding-right: 40px;
+}
+
+/* BOOK GRID */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.book-card {
+  padding: 22px 16px;
+  text-align: center;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+  transition: 0.2s;
+  cursor: pointer;
+}
+
+.book-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,0.12);
+}
+
+.book-card.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.book-card i {
+  font-size: 38px;
+  color: #a78bfa;
+  margin-bottom: 12px;
+}
+
+/* TABLES */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255,255,255,0.05);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 35px;
+  backdrop-filter: blur(15px);
+}
+
+thead {
+  background: linear-gradient(90deg,#7f5af0,#32e0c4);
+}
+
+th, td {
+  padding: 16px 20px;
+  font-size: 14px;
+}
+
+.section-title {
+  margin: 18px 0;
+  font-size: 20px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #e2e8f0;
+}
+
+.status-badge {
+  padding: 6px 12px;
+  background: rgba(255,193,7,0.2);
+  border-radius: 20px;
+  color: #fbc02d;
+  font-weight: 500;
+}
+
+/* POPUP */
+.book-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(5px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1500;
+}
+
+.popup-content {
+  width: 420px;
+  padding: 25px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 10px 35px rgba(0,0,0,0.4);
+}
+
+.popup-content h2 { margin-bottom: 12px; }
+.popup-content p { margin: 6px 0; color: rgba(255,255,255,0.9); }
+
+.borrow-btn {
+  margin-top: 18px;
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(120deg,#32e0c4,#7f5af0);
+  border: none;
+  border-radius: 14px;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* PAGINATION */
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+ 
+
+.page-btn {
+padding: 8px 14px;
+  margin: 3px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #fff;
+  cursor: pointer;
+  transition: 0.25s ease-in-out;
+}
+.page-btn:hover {
+  background: rgba(255,255,255,0.12);
+}
+
+.page-btn.active {
+  background: linear-gradient(120deg, #7f5af0, #32e0c4);
+  color: #000;
+  font-weight: 600;
+  border: none;
+}
+
+/* Buttons used in tables */
+.edit-btn {
+  background: #109dff;
+  border: none;
+  padding: 7px 12px;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.delete-btn {
+  background: #ff4d67;
+  border: none;
+  padding: 7px 12px;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* ============================================
+   FINAL MOBILE FIX — NAVBAR + SPACING + TABLES
+   (Paste this at the very bottom of student.css)
+============================================ */
+
+@media (max-width: 900px) {
+
+  /* FIX NAVBAR OVERLAP */
+  body {
+    padding-top: 140px !important;   /* ensures content stays below navbar */
+  }
+
+  .nav {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    padding: 12px 16px !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    background: rgba(15, 20, 35, 0.85) !important;
+    backdrop-filter: blur(10px) !important;
+    z-index: 999 !important;
+  }
+
+  .nav-right {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    margin-top: 4px !important;
+  }
+
+  /* FILTERS */
+  .filter-row {
+    width: calc(100% - 32px) !important;
+    margin: 10px auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+
+  .filter-row select {
+    width: 100% !important;
+    font-size: 14px !important;
+    padding: 10px 12px !important;
+  }
+
+  /* BOOK CARDS — FULL WIDTH MOBILE */
+  .book-grid {
+    width: calc(100% - 32px) !important;
+    margin: 0 auto 20px auto !important;
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+
+  .book-card {
+    padding: 20px 16px !important;
+    min-height: 150px !important;
+  }
+
+  /* PAGINATION CENTER FIX */
+  .pagination {
+    justify-content: center !important;
+    gap: 8px !important;
+    margin: 15px 0 !important;
+  }
+
+  /* TABLE WRAPPER */
+  .table-wrapper {
+    width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    display: block !important;
+    -webkit-overflow-scrolling: touch !important;
+    margin-bottom: 18px !important;
+  }
+
+  /* TABLE WIDTH FOR SCROLL */
+  table {
+    width: max-content !important;
+    min-width: 900px !important;
+    border-collapse: collapse !important;
+  }
+
+  th, td {
+    white-space: nowrap !important;
+    padding: 12px 14px !important;
+    font-size: 13px !important;
+  }
+
+  /* SECTION TITLES FIX */
+  .section-title {
+    width: calc(100% - 32px) !important;
+    margin: 18px auto 10px auto !important;
+    font-size: 18px !important;
+  }
+}

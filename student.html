@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- EXTERNAL CSS -->
+  <link rel="stylesheet" href="student.css" />
+</head>
+
+<body>
+
+<!-- AUTO LOGIN DEFAULT -->
+<script>
+  if (!localStorage.getItem("loggedUser")) {
+    localStorage.setItem("loggedUser", "alice");
+  }
+</script>
+
+<!-- NAVBAR -->
+<nav class="nav">
+  <div class="logo">📚 Student Dashboard</div>
+
+  <div class="nav-right">
+    <div class="profile-box" id="profileBox"></div>
+    <button class="logout-btn-nav" id="studentLogout">Log out</button>
+  </div>
+</nav>
+
+<!-- MAIN PAGE -->
+<div class="container">
+
+  <!-- SEARCH BAR -->
+  <div class="search-bar">
+    <i class="fa-solid fa-search"></i>
+    <input id="searchInput" type="text" placeholder="Search books..." />
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filter-row">
+    <select id="filterSubjectStudent">
+      <option value="">All Subjects</option>
+      <option>CSE</option>
+      <option>CIVIL</option>
+      <option>AIML</option>
+      <option>ECE</option>
+      <option>EEE</option>
+      <option>MECH</option>
+    </select>
+
+    <select id="filterYearStudent">
+      <option value="">All Years</option>
+      <option>1st Year</option>
+      <option>2nd Year</option>
+      <option>3rd Year</option>
+      <option>4th Year</option>
+    </select>
+
+    <select id="filterCategoryStudent">
+      <option value="">All Categories</option>
+      <option>Textbook</option>
+      <option>Reference</option>
+      <option>Novel</option>
+      <option>Journal</option>
+      <option>Others</option>
+    </select>
+
+    <select id="perPageSelect">
+      <option value="10 " selected>10 per page</option>
+      <option value="20">20 per page</option>
+      <option value="36">36 per page</option>
+    </select>
+  </div>
+
+  <!-- BOOK GRID -->
+  <div class="book-grid" id="bookGrid"></div>
+
+  <!-- PAGINATION -->
+  <div class="pagination" id="pagination"></div>
+
+  <!-- BORROWED -->
+<div class="section-title"><i class="fa-solid fa-book"></i> My Borrowed Books</div>
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th><th>Author</th><th>Due Date</th><th>Status</th><th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="borrowedTableBody"></tbody>
+  </table>
+</div>
+
+<!-- MY RESERVATIONS -->
+<div class="section-title"><i class="fa-solid fa-clock"></i> My Reservations</div>
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>Res ID</th><th>Book</th><th>Requested On</th><th>Expires In</th><th>Status</th><th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="myReservationsBody"></tbody>
+  </table>
+</div>
+
+<!-- RETURNED -->
+<div class="section-title"><i class="fa-solid fa-rotate-left"></i> My Returned Books</div>
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th><th>Author</th><th>Returned On</th>
+      </tr>
+    </thead>
+    <tbody id="returnedTableBody"></tbody>
+  </table>
+</div>
+
+
+</div>
+
+<!-- POPUP -->
+<div id="bookPopup" class="book-popup">
+  <div class="popup-content">
+    <button class="close-btn" onclick="closePopup()">✕</button>
+
+    <h2 id="popupTitle"></h2>
+    <p><b>Author:</b> <span id="popupAuthor"></span></p>
+    <p><b>Subject:</b> <span id="popupSubject"></span></p>
+    <p><b>Year:</b> <span id="popupYear"></span></p>
+    <p><b>Category:</b> <span id="popupCategory"></span></p>
+    <p><b>Genre:</b> <span id="popupGenre"></span></p>
+    <p><b>Shelf:</b> <span id="popupShelf"></span></p>
+    <p><b>Total Stock:</b> <span id="popupTotal"></span></p>
+    <p><b>Available:</b> <span id="popupQty"></span></p>
+    <p><b>Reserved (others):</b> <span id="popupReserved"></span></p>
+    <p><b>Your reservation expires in:</b> <span id="popupExpiresIn">-</span></p>
+
+    <div style="display:flex; gap:10px; margin-top:14px;">
+      <button class="borrow-btn" id="popupReserveBtn">Reserve</button>
+      <button class="borrow-btn" id="popupRequestReturnBtn" style="display:none; background:rgba(255,255,255,0.06)">Request Return</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================================
+         STUDENT JS SECTION
+================================ -->
+<script>
+/* ==========================================================
+   STUDENT DASHBOARD – FINAL WITH RESERVATION FIX
+========================================================== */
+
+const LIB_KEY = "libraryData";
+const user = localStorage.getItem("loggedUser") || "alice";
+document.getElementById("profileBox").innerText = "👤 " + user;
+
+function readLibrary() {
+  const raw = localStorage.getItem(LIB_KEY);
+  return raw
+    ? JSON.parse(raw)
+    : { books: [], borrowedBooks: [], returnedBooks: [], reservations: [], returnRequests: [] };
+}
+function saveLibrary(d) {
+  localStorage.setItem(LIB_KEY, JSON.stringify(d));
+}
+
+const BORROW_LIMIT = 3;
+const RES_MS = 60 * 60 * 1000; // 1 hour expiry
+
+/* ------------------ BOOK LIST + PAGINATION ------------------ */
+let currentPage = 1;
+
+function getFilteredBooks() {
+  const lib = readLibrary();
+  const q = searchInput.value.toLowerCase();
+  const fs = filterSubjectStudent.value;
+  const fy = filterYearStudent.value;
+  const fc = filterCategoryStudent.value;
+
+  return lib.books.filter(b => {
+    if (fs && b.subject !== fs) return false;
+    if (fy && b.year !== fy) return false;
+    if (fc && b.category !== fc) return false;
+
+    if (q)
+      return (
+        b.title.toLowerCase().includes(q) ||
+        b.author.toLowerCase().includes(q) ||
+        b.id.toLowerCase().includes(q)
+      );
+
+    return true;
+  });
+}
+
+function renderPagination(total, perPage) {
+  pagination.innerHTML = "";
+  const pages = Math.ceil(total / perPage);
+
+  for (let i = 1; i <= pages; i++) {
+    const btn = document.createElement("button");
+    btn.className = "page-btn";
+    btn.innerText = i;
+    if (i === currentPage) btn.classList.add("active");
+    btn.onclick = () => renderBooks(i);
+    pagination.appendChild(btn);
+  }
+}
+
+function renderBooks(page = 1) {
+  currentPage = page;
+  const perPage = parseInt(perPageSelect.value);
+  const books = getFilteredBooks();
+  const start = (page - 1) * perPage;
+
+  bookGrid.innerHTML = "";
+  const items = books.slice(start, start + perPage);
+
+  const lib = readLibrary();
+
+  items.forEach(b => {
+    const reservedCount = lib.reservations.filter(
+      r => r.bookId === b.id && r.status === "Pending"
+    ).length;
+
+    const card = document.createElement("div");
+    card.className = "book-card";
+    card.innerHTML = `
+      <i class="fa-solid fa-book"></i>
+      <h3>${b.title}</h3>
+      <p>${b.author}</p>
+      <small>${b.subject} • ${b.year} • ${b.category}</small>
+      <div>Available: ${b.qty} • Reserved: ${reservedCount}</div>
+    `;
+    card.onclick = () => openPopup(b.id);
+    bookGrid.appendChild(card);
+  });
+
+  renderPagination(books.length, perPage);
+}
+
+/* ------------------ RESERVATION EXPIRY HANDLER ------------------ */
+
+function expireReservations() {
+  const lib = readLibrary();
+  const now = Date.now();
+  let changed = false;
+
+  lib.reservations.forEach(r => {
+    if (r.status === "Pending" && now > new Date(r.expiresOn).getTime()) {
+      r.status = "Expired";
+      changed = true;
+    }
+  });
+
+  if (changed) saveLibrary(lib);
+}
+
+/* ------------------ POPUP ------------------ */
+
+let selectedBook = null;
+
+function msLeft(ts) {
+  const diff = ts - Date.now();
+  if (diff <= 0) return "Expired";
+  return Math.floor(diff / 60000) + " min";
+}
+
+function openPopup(id) {
+  expireReservations();
+  const lib = readLibrary();
+  const b = lib.books.find(x => x.id === id);
+
+  selectedBook = b;
+
+  popupTitle.innerText = b.title;
+  popupAuthor.innerText = b.author;
+  popupSubject.innerText = b.subject;
+  popupYear.innerText = b.year;
+  popupCategory.innerText = b.category;
+  popupGenre.innerText = b.genre;
+  popupShelf.innerText = b.shelf;
+  popupQty.innerText = b.qty;
+
+  const mine = lib.reservations.find(
+    r => r.bookId === id && r.studentId === user && r.status === "Pending"
+  );
+
+  popupExpiresIn.innerText = mine
+    ? msLeft(new Date(mine.expiresOn).getTime())
+    : "-";
+
+  popupReserveBtn.style.display = "inline-block";
+  popupRequestReturnBtn.style.display = "none";
+
+  popupReserveBtn.onclick = () => reserveBook(id);
+
+  bookPopup.style.display = "flex";
+}
+
+function closePopup() {
+  bookPopup.style.display = "none";
+}
+
+/* ------------------ RESERVE BOOK — FIXED ------------------ */
+
+function reserveBook(bookId) {
+  const lib = readLibrary();
+
+  const exists = lib.reservations.some(
+    r => r.bookId === bookId && r.studentId === user && r.status === "Pending"
+  );
+  if (exists) return alert("Already reserved.");
+
+  const book = lib.books.find(b => b.id === bookId);
+
+  const expiresOn = new Date(Date.now() + RES_MS).toISOString();
+
+  const res = {
+    resId: "RES" + Date.now(),
+    bookId,
+    bookName: book.title,
+    studentId: user,
+    requestedOn: new Date().toISOString(),
+    expiresOn: expiresOn,
+    status: "Pending"
+  };
+
+  lib.reservations.push(res);
+  saveLibrary(lib);
+
+  alert("Book reserved successfully!");
+  closePopup();
+  loadMyReservations();
+  renderBooks(currentPage);
+}
+
+/* ------------------ CANCEL RESERVATION ------------------ */
+
+function cancelReservation(resId) {
+  const lib = readLibrary();
+  lib.reservations = lib.reservations.filter(r => !(r.resId === resId && r.studentId === user));
+  saveLibrary(lib);
+  loadMyReservations();
+}
+
+/* ------------------ REQUEST RETURN ------------------ */
+
+function requestReturn(borrowId) {
+  const lib = readLibrary();
+  const rec = lib.borrowedBooks.find(b => b.borrowId === borrowId);
+
+  const req = {
+    reqId: "REQ" + Date.now(),
+    borrowId,
+    bookId: rec.bookId,
+    bookName: rec.bookName,
+    studentId: user,
+    requestedOn: new Date().toISOString(),
+    status: "Pending"
+  };
+
+  lib.returnRequests.push(req);
+  saveLibrary(lib);
+
+  alert("Return request sent.");
+  loadBorrowed();
+}
+
+/* ------------------ TABLES ------------------ */
+
+function loadBorrowed() {
+  const lib = readLibrary();
+  const mine = lib.borrowedBooks.filter(b => b.studentId === user);
+
+  borrowedTableBody.innerHTML = "";
+
+  mine.forEach(b => {
+    const btn =
+      b.status === "Borrowed"
+        ? `<button class="edit-btn" onclick="requestReturn('${b.borrowId}')">Request Return</button>`
+        : "";
+
+    borrowedTableBody.innerHTML += `
+      <tr>
+        <td>${b.bookName}</td>
+        <td>${b.bookAuthor || ""}</td>
+        <td>${b.dueDate}</td>
+        <td>${b.status}</td>
+        <td>${btn}</td>
+      </tr>`;
+  });
+}
+
+function loadMyReservations() {
+  expireReservations();
+  const lib = readLibrary();
+  const mine = lib.reservations.filter(r => r.studentId === user);
+
+  myReservationsBody.innerHTML = "";
+  mine.forEach(r => {
+    const exp =
+      r.status === "Pending"
+        ? msLeft(new Date(r.expiresOn).getTime())
+        : "-";
+
+    myReservationsBody.innerHTML += `
+      <tr>
+        <td>${r.resId}</td>
+        <td>${r.bookName}</td>
+        <td>${new Date(r.requestedOn).toLocaleString()}</td>
+        <td>${exp}</td>
+        <td>${r.status}</td>
+        <td>${
+          r.status === "Pending"
+            ? `<button class="delete-btn" onclick="cancelReservation('${r.resId}')">Cancel</button>`
+            : ""
+        }</td>
+      </tr>`;
+  });
+}
+
+function loadReturned() {
+  const lib = readLibrary();
+  const mine = lib.returnedBooks.filter(b => b.studentId === user);
+
+  returnedTableBody.innerHTML = "";
+  mine.forEach(b => {
+    returnedTableBody.innerHTML += `
+      <tr>
+        <td>${b.bookName}</td>
+        <td>${b.bookAuthor || ""}</td>
+        <td>${new Date(b.returnedOn).toLocaleString()}</td>
+      </tr>`;
+  });
+}
+
+/* ------------------ INITIAL LOAD ------------------ */
+
+searchInput.oninput =
+filterSubjectStudent.onchange =
+filterYearStudent.onchange =
+filterCategoryStudent.onchange =
+perPageSelect.onchange = () => renderBooks(1);
+
+studentLogout.onclick = () => {
+  localStorage.removeItem("loggedUser");
+  location.href = "index.html";
+};
+
+renderBooks(1);
+loadBorrowed();
+loadMyReservations();
+loadReturned();
+</script>
+
+
+</body>
+</html>

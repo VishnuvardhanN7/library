@@ -1,0 +1,579 @@
+/* ============================================
+   MANAGER DASHBOARD — SAME STYLE AS STUDENT UI
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(180deg, #05070f, #0d1320);
+  min-height: 100vh;
+  padding-top: 90px;
+  color: #fff;
+}
+
+/* NAVBAR */
+.nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 18px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,255,255,0.04);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(20px);
+  z-index: 1000;
+}
+
+.brand-title {
+  font-size: 22px;
+  font-weight: 600;
+  background: linear-gradient(90deg, #32e0c4, #7f5af0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.top-right {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.profile-box {
+  background: rgba(255,255,255,0.12);
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.logout-btn-nav {
+  background: linear-gradient(120deg,#ff7eb3,#ff758c);
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* TABS */
+.tab-top {
+  width: 92%;
+  margin: 20px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tab-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.tab-btn {
+  padding: 10px 20px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: white;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: rgba(255,255,255,0.16);
+}
+
+/* Add Book Button */
+.add-book-main-btn {
+  padding: 10px 26px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(120deg,#32e0c4,#7f5af0);
+  color: black;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ANALYTICS CARDS */
+.analytics-row {
+  width: 92%;
+  margin: 20px auto;
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.analytic {
+  flex: 1 1 180px;
+  padding: 20px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(18px);
+}
+
+.analytic-title {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.analytic-value {
+  font-size: 24px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+/* SEARCH BAR */
+.search-bar {
+  width: 92%;
+  margin: 16px auto;
+  padding: 14px 20px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 40px;
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(18px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-bar input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: white;
+  outline: none;
+}
+
+/* FILTER CARD */
+.glass-card {
+  width: 92%;
+  margin: 14px auto;
+  padding: 18px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(18px);
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.glass-card select {
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: white;
+}
+
+/* Reset Seed Button */
+.add-btn {
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: linear-gradient(120deg,#32e0c4,#7f5af0);
+  color: black;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* TABLE STYLING */
+.table-wrapper {
+  width: 92%;
+  margin: 20px auto;
+  overflow-x: auto;
+}
+
+.ui-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255,255,255,0.05);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(15px);
+}
+
+.ui-table thead {
+  background: linear-gradient(90deg,#7f5af0,#32e0c4);
+}
+
+.ui-table th, .ui-table td {
+  padding: 14px 18px;
+  font-size: 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.ui-table tr:hover {
+  background: rgba(255,255,255,0.04);
+}
+
+/* ACTION BUTTONS */
+.edit-btn {
+  background: #109dff;
+  border: none;
+  padding: 7px 12px;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.delete-btn {
+  background: #ff4d67;
+  border: none;
+  padding: 7px 12px;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* MODAL */
+.modal-bg {
+  background: rgba(0,0,0,0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(5px);
+}
+
+.modal-box {
+  width: 480px;
+  padding: 25px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 10px 35px rgba(0,0,0,0.4);
+  color: white;
+}
+
+.modal-box input,
+.modal-box select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.modal-cancel {
+  background: rgba(255,255,255,0.1);
+  padding: 10px 20px;
+  border-radius: 10px;
+  color: white;
+  border: none;
+}
+
+.modal-add {
+  background: linear-gradient(120deg,#32e0c4,#7f5af0);
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  color: black;
+  font-weight: 600;
+}
+
+/* REQUIRED FOR TAB SWITCHING */
+.hidden {
+  display: none !important;
+}
+
+/* PAGINATION */
+.pagination-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 25px 0 10px 0;
+}
+
+.pagination-btn {
+  padding: 8px 14px;
+  margin: 3px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #fff;
+  cursor: pointer;
+  transition: 0.25s ease-in-out;
+}
+
+.pagination-btn:hover {
+  background: rgba(255,255,255,0.12);
+}
+
+.pagination-btn.active {
+  background: linear-gradient(120deg, #7f5af0, #32e0c4);
+  color: #000;
+  font-weight: 600;
+  border: none;
+}
+
+/* ============================================================
+   📱 MOBILE RESPONSIVE FIXES FOR MANAGER DASHBOARD
+   Works for all screens below 768px 
+============================================================ */
+@media (max-width: 768px) {
+
+  /* NAVBAR */
+  .nav {
+    padding: 14px 18px;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .top-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  /* TABS */
+  .tab-top {
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    padding: 0 10px;
+  }
+
+  .tab-buttons {
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .tab-btn {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  .add-book-main-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+  }
+
+  /* METRIC CARDS */
+  .analytics-row {
+    flex-direction: column;
+    width: 95%;
+  }
+
+  .analytic {
+    width: 100%;
+  }
+
+  /* SEARCH BAR */
+  .search-bar {
+    width: 95%;
+    padding: 12px 16px;
+  }
+
+  /* FILTER CARD */
+  .glass-card {
+    flex-direction: column;
+    width: 95%;
+    gap: 10px;
+  }
+
+  .glass-card select,
+  .add-btn {
+    width: 100%;
+  }
+
+  /* TABLE WRAPPER */
+  .table-wrapper {
+    width: 100%;
+    overflow-x: scroll;
+  }
+
+  .ui-table th,
+  .ui-table td {
+    padding: 10px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  /* PAGINATION */
+  .pagination-container {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pagination-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  /* MODAL */
+  .modal-box {
+    width: 90%;
+    padding: 18px;
+  }
+
+  .modal-box input,
+  .modal-box select {
+    padding: 10px;
+  }
+}
+
+/* =====================================================
+   📱 EXTRA SMALL DEVICES (≤ 480px)
+===================================================== */
+/* ============================================
+    📱 FINAL MOBILE FIXES FOR MANAGER DASHBOARD
+   ============================================ */
+
+@media (max-width: 768px) {
+
+  /* Fix navbar spacing */
+  body {
+    padding-top: 120px !important;
+  }
+
+  .nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 18px;
+  }
+
+  .top-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  /* Tabs section */
+  .tab-top {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    width: 100% !important;
+  }
+
+  .tab-buttons {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .add-book-main-btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 15px;
+  }
+
+  /* Analytics cards */
+  .analytics-row {
+    flex-direction: column;
+    width: 95% !important;
+    gap: 14px;
+  }
+
+  .analytic {
+    width: 100% !important;
+  }
+
+  /* Search bar */
+  .search-bar {
+    width: 95% !important;
+    padding: 12px 16px;
+  }
+
+  /* Filters */
+  .glass-card {
+    flex-direction: column;
+    width: 95% !important;
+    gap: 12px;
+  }
+
+  .glass-card select,
+  .add-btn {
+    width: 100% !important;
+  }
+
+  /* Tables */
+  .table-wrapper {
+    width: 100%;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ui-table {
+    min-width: 900px !important;
+  }
+
+  th, td {
+    font-size: 12px !important;
+    padding: 10px !important;
+    white-space: nowrap;
+  }
+
+  /* Pagination */
+  .pagination-container {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pagination-btn {
+    padding: 8px 12px !important;
+    font-size: 12px !important;
+  }
+
+  /* Modal */
+  .modal-box {
+    width: 90% !important;
+    padding: 18px !important;
+  }
+
+  .modal-box input,
+  .modal-box select {
+    padding: 10px !important;
+  }
+}
+
+/* EXTRA SMALL DEVICES */
+@media (max-width: 480px) {
+  .brand-title {
+    font-size: 18px !important;
+  }
+
+  .profile-box {
+    padding: 6px 12px !important;
+  }
+
+  .analytic-value {
+    font-size: 20px !important;
+  }
+
+  .tab-btn {
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+  }
+
+  .add-book-main-btn {
+    font-size: 14px !important;
+  }
+}
+
+

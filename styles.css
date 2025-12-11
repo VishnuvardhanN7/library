@@ -1,0 +1,140 @@
+/* GLOBAL RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  height: 100%;
+}
+
+/* FULL PAGE BACKGROUND */
+body {
+  min-height: 100dvh; /* FIXES MOBILE WHITE SPACE ISSUE */
+  background: linear-gradient(180deg, #05070f, #0d1320);
+  font-family: "Poppins", sans-serif;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* CENTER PAGE (Used in Login Page) */
+.center-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* LOGIN BOX GLASS CARD */
+.login-box {
+  width: 350px;
+  padding: 30px 25px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(15px);
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+}
+
+/* TEXT STYLES */
+.login-box h2 {
+  margin-bottom: 8px;
+  background: linear-gradient(120deg, #32e0c4, #7f5af0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.login-box p {
+  margin-bottom: 15px;
+  color: #ccc;
+}
+
+/* INPUT STYLES */
+.login-box input {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.08);
+  color: white;
+  outline: none;
+}
+
+/* BUTTON */
+.login-box button {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: linear-gradient(120deg, #32e0c4, #7f5af0);
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: #08121e;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+.note {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #aaa;
+}
+
+/* HOME PAGE CARDS */
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: center;
+  padding: 40px;
+}
+
+.card {
+  width: 320px;
+  padding: 35px 25px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.12);
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 35px rgba(0,0,0,0.55);
+}
+
+.card-icon {
+  font-size: 70px;
+  margin-bottom: 20px;
+  background: linear-gradient(120deg, #32e0c4, #7f5af0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.card h2 {
+  margin-bottom: 10px;
+  color: white;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.card p {
+  color: #ccc;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .card {
+    width: 90%;
+  }
+}
